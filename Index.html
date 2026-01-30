@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  max-width: 420px;
+}
+
+button {
+  padding: 14px 24px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  margin: 10px;
+  background: #ff4d6d;
+  color: white;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="page1" class="page active">
+  <h2>🤭 hey i have something in my mind and i wanna ask about it to you</h2>
+  <button data-next="page2">ok</button>
+</div>
+
+<div id="page2" class="page">
+  <h2>😭❤️ will you be my valentine bhavya ?</h2>
+  <button data-next="page3">yes 💖</button>
+  <button data-next="page4">no 😅</button>
+</div>
+
+<div id="page3" class="page">
+  <h2>yyeeie 😍😍 I am so happy i love youuu 💘</h2>
+</div>
+
+<div id="page4" class="page">
+  <h2>😤 last chance try again</h2>
+  <button data-next="page2">go back</button>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll("button").forEach(btn => {
+  btn.addEventListener("click", function() {
+    const next = this.getAttribute("data-next");
+    if (!next) return;
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(next).classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
